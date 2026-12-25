@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWATHI M — AIML Developer | Interactive Portfolio</title>
+  <meta
+    name="description"
+    content="Swathi M — B.Tech Artificial Intelligence and Machine Learning student building practical AI-based applications, intelligent systems, and modern web experiences."
+  />
+  <meta name="theme-color" content="#101010" />
+
+  <!-- Preconnect & Sometype Mono Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Flickity CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/flickity@2.3.0/dist/flickity.min.css"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Inline CRT Phosphor Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23101010'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%23ff8a3d' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='26' font-weight='bold' fill='%23ff8a3d'%3ESM%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Import Map for Three.js 0.169 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <!-- Global CRT Atmospheric Overlays -->
+  <div class="crt-grain" aria-hidden="true"></div>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       CINEMATIC LOADER
+       ========================================================= -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader__inner">
+      <div class="loader__top">
+        <span class="loader__brand">SWATHI M // AIML_SYS</span>
+        <span class="loader__tag">NEURAL-OS REV.26</span>
+      </div>
+
+      <div class="loader__center">
+        <div class="loader__percent-wrap">
+          <span id="loader-percent" class="loader__percent">000</span>
+          <span class="loader__percent-sym">%</span>
+        </div>
+
+        <div id="loader-bars" class="loader__bars" aria-hidden="true"></div>
+
+        <div class="loader__status-row">
+          <span class="loader__prompt">&gt;_</span>
+          <span id="loader-status" class="loader__status">INITIALIZING GRAPHITE_BIOS...</span>
+        </div>
+      </div>
+
+      <div class="loader__bottom">
+        <span>MEM: 640K PHOSPHOR_VRAM</span>
+        <span>COIMBATORE // IN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIXED NAVIGATION
+       ========================================================= -->
+  <header id="site-nav" class="site-nav">
+    <div class="site-nav__inner">
+      <a href="#home" class="site-nav__brand" data-nav-target="#home">
+        <span class="site-nav__dot" aria-hidden="true"></span>
+        <span>SWATHI M</span>
+      </a>
+
+      <nav class="site-nav__links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active" data-nav-target="#home">HOME</a>
+        <a href="#about" class="nav-link" data-nav-target="#about">ABOUT</a>
+        <a href="#skills" class="nav-link" data-nav-target="#skills" data-panel-index="1">SKILLS</a>
+        <a href="#projects" class="nav-link" data-nav-target="#projects">PROJECTS</a>
+        <a href="#experience" class="nav-link" data-nav-target="#experience" data-panel-index="2">EXPERIENCE</a>
+        <a href="#contact" class="nav-link" data-nav-target="#contact">CONTACT</a>
+      </nav>
+
+      <button
+        id="nav-toggle"
+        class="site-nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="toggle-label">MENU</span>
+        <span class="toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <a href="#home" class="mobile-menu__link" data-nav-target="#home">01 // HOME</a>
+      <a href="#about" class="mobile-menu__link" data-nav-target="#about">02 // ABOUT</a>
+      <a href="#skills" class="mobile-menu__link" data-nav-target="#skills" data-panel-index="1">03 // SKILLS</a>
+      <a href="#projects" class="mobile-menu__link" data-nav-target="#projects">04 // PROJECTS</a>
+      <a href="#experience" class="mobile-menu__link" data-nav-target="#experience" data-panel-index="2">05 // EXPERIENCE</a>
+      <a href="#contact" class="mobile-menu__link" data-nav-target="#contact">06 // CONTACT</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO – 3D AI NEURAL NETWORK SPHERE
+         ========================================================= -->
+    <section id="home" class="hero" aria-label="Introduction">
+      <!-- 3D Neural Sphere & Fallback Layers -->
+      <div class="hero__media" aria-hidden="true">
+        <canvas id="hero-neural-canvas" class="hero__canvas"></canvas>
+
+        <div id="hero-neural-fallback" class="hero__fallback" hidden>
+          <div class="hero__fallback-ring hero__fallback-ring--outer"></div>
+          <div class="hero__fallback-ring hero__fallback-ring--mid"></div>
+          <div class="hero__fallback-core"></div>
+        </div>
+
+        <div id="hero-glitch-overlay" class="hero__glitch"></div>
+        <div class="hero__scrim"></div>
+        <div class="hero__vignette"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero__content container">
+        <div class="hero__terminal-bar">
+          <span class="terminal-pill">
+            <span class="terminal-pill__led" aria-hidden="true"></span>
+            AIML_LAB // SESSION_ACTIVE
+          </span>
+          <span class="hero__boot-typing">SWATHI M // PORTFOLIO</span>
+          <span id="hero-boot-typing" class="hero__boot-typing" aria-live="polite">
+            AI_CORE: ONLINE · SIGNAL: STABLE
+          </span>
+        </div>
+
+        <div class="hero__headline-block">
+          <p class="hero__eyebrow scramble-binary" data-text="HELLO, I'M">
+            HELLO, I'M
+          </p>
+          <h1 class="hero__title scramble-binary" data-text="SWATHI M">SWATHI M</h1>
+          <p class="hero__role scramble-binary" data-text="AIML DEVELOPER">AIML DEVELOPER</p>
+          <p class="hero__supporting">
+            Building Intelligent Solutions Through AI, Machine Learning and Creative Technology.
+          </p>
+          <p class="hero__description">
+            An Artificial Intelligence and Machine Learning student passionate about developing
+            practical AI-based applications, intelligent systems and modern web experiences.
+          </p>
+        </div>
+
+        <div class="hero__actions">
+          <button id="explore-projects-btn" class="btn btn--primary" type="button">
+            <span class="btn__text scramble-hover" data-text="EXPLORE MY PROJECTS">EXPLORE MY PROJECTS</span>
+            <span class="btn__arrow" aria-hidden="true">-&gt;</span>
+          </button>
+          <button id="about-me-btn" class="btn btn--ghost" type="button">
+            <span class="btn__text scramble-hover" data-text="ABOUT ME">ABOUT ME</span>
+          </button>
+          <div class="hero__socials" aria-label="Social Profiles">
+            <a
+              href="https://www.linkedin.com/in/swathi-m-42b07941a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero__social-btn"
+              aria-label="Swathi M LinkedIn Profile"
+              title="LinkedIn Profile"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/swathi-mani-13"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero__social-btn"
+              aria-label="Swathi M GitHub Profile"
+              title="GitHub Profile"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__footer-meta">
+          <span>DEVELOPER_CHANNEL // 01 · B.TECH AI &amp; ML (2025 – 2029)</span>
+          <span class="hero__scroll-hint">AI_CORE: ONLINE · SIGNAL: STABLE ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         NEURAL ABOUT STATEMENT
+         ========================================================= -->
+    <section id="about" class="crt-statement" aria-label="Mission Statement">
+      <div class="crt-statement__bg" aria-hidden="true">
+        <div class="crt-statement__mesh"></div>
+        <div class="crt-statement__tint"></div>
+        <div class="crt-statement__scanlines"></div>
+        <div class="crt-statement__vignette"></div>
+      </div>
+
+      <div class="crt-statement__inner container">
+        <div class="crt-statement__telemetry">
+          <span>NEURAL_CHANNEL // 02</span>
+          <span>PHOSPHOR_CORE: 590nm</span>
+          <span>SIGNAL: STABLE</span>
+        </div>
+
+        <div class="crt-statement__lines">
+          <p class="crt-line scramble-on-scroll" data-text="I EXPLORE AI.">I EXPLORE AI.</p>
+          <p class="crt-line crt-line--accent scramble-on-scroll" data-text="I BUILD INTELLIGENT SYSTEMS.">
+            I BUILD INTELLIGENT SYSTEMS.
+          </p>
+          <p class="crt-line scramble-on-scroll" data-text="I CREATE WITH TECHNOLOGY.">
+            I CREATE WITH TECHNOLOGY.
+          </p>
+        </div>
+
+        <div class="crt-statement__prompt">
+          <span>SCROLL TO EXPLORE NEURAL ARCHITECTURE</span>
+          <span class="crt-cursor" aria-hidden="true">_</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE 3D COMPUTER + STICKY SCROLL PANELS
+         ========================================================= -->
+    <section id="workstation" class="workstation" aria-label="Profile, Skills, Education and Activities">
+      <div class="workstation__grid">
+        <!-- Left Half (Top Half on Mobile): Sticky 3D Neural Network Core Stage -->
+        <div class="workstation__stage-col">
+          <div class="workstation__stage" id="three-stage">
+            <div class="stage-hud stage-hud--top">
+              <span class="stage-hud__label">AI_CORE // NEURAL_NET</span>
+              <span id="stage-screen-tag" class="stage-hud__state">PHASE_01 // CORE_GLOW</span>
+            </div>
+
+            <canvas id="neural-canvas" class="workstation__canvas" aria-label="Interactive 3D AI Neural Network Core"></canvas>
+
+            <!-- CSS/SVG Glowing Neural Network Fallback if WebGL fails -->
+            <div id="neural-fallback" class="neural-fallback" hidden>
+              <div class="neural-fallback__core">
+                <svg viewBox="0 0 320 320" class="neural-fallback__svg" aria-hidden="true">
+                  <g class="nf-links" stroke="rgba(255, 138, 61, 0.42)" stroke-width="1.2">
+                    <line x1="160" y1="160" x2="160" y2="54" />
+                    <line x1="160" y1="160" x2="252" y2="106" />
+                    <line x1="160" y1="160" x2="252" y2="214" />
+                    <line x1="160" y1="160" x2="160" y2="266" />
+                    <line x1="160" y1="160" x2="68" y2="214" />
+                    <line x1="160" y1="160" x2="68" y2="106" />
+                    <line x1="160" y1="54" x2="252" y2="106" />
+                    <line x1="252" y1="106" x2="252" y2="214" />
+                    <line x1="252" y1="214" x2="160" y2="266" />
+                    <line x1="160" y1="266" x2="68" y2="214" />
+                    <line x1="68" y1="214" x2="68" y2="106" />
+                    <line x1="68" y1="106" x2="160" y2="54" />
+                  </g>
+                  <circle cx="160" cy="160" r="106" fill="none" stroke="rgba(242, 237, 230, 0.16)" stroke-dasharray="4 6" />
+                  <circle cx="160" cy="160" r="64" fill="none" stroke="rgba(255, 138, 61, 0.35)" />
+                  <g class="nf-nodes" fill="#ff8a3d">
+                    <circle cx="160" cy="54" r="5" />
+                    <circle cx="252" cy="106" r="5" />
+                    <circle cx="252" cy="214" r="5" />
+                    <circle cx="160" cy="266" r="5" />
+                    <circle cx="68" cy="214" r="5" />
+                    <circle cx="68" cy="106" r="5" />
+                  </g>
+                  <circle cx="160" cy="160" r="14" fill="#ff8a3d" />
+                </svg>
+                <p id="neural-fallback-text" class="neural-fallback__text">CORE ROTATION &amp; GLOW</p>
+                <p class="neural-fallback__sub">AIML NEURAL CORE // CSS FALLBACK</p>
+              </div>
+            </div>
+
+            <div class="stage-hud stage-hud--bottom">
+              <span>DRAG / SCROLL SYNCED</span>
+              <span id="stage-panel-counter">01 / 04</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Half (Horizontal Swipe Track on Mobile): Sticky Panels -->
+        <div class="workstation__panels-col">
+          <div class="mobile-track-controls" aria-label="Profile panels navigation">
+            <button type="button" class="track-tab is-active" data-track-index="0">01 ABOUT</button>
+            <button type="button" class="track-tab" data-track-index="1">02 SKILLS</button>
+            <button type="button" class="track-tab" data-track-index="2">03 EXP</button>
+            <button type="button" class="track-tab" data-track-index="3">04 ACT</button>
+          </div>
+
+          <div id="workstation-panels" class="workstation__panels">
+            <!-- Panel 01 - ABOUT -->
+            <article
+              id="about-panel"
+              class="ws-panel is-active"
+              data-panel-index="0"
+              data-crt-label="SWATHI M"
+              data-crt-sub="AIML DEVELOPER"
+            >
+              <div class="ws-panel__card">
+                <div class="ws-panel__header">
+                  <span class="ws-panel__num">PANEL 01</span>
+                  <span class="ws-panel__code scramble-panel" data-text="ABOUT // PROFILE">ABOUT // PROFILE</span>
+                </div>
+                <h2 class="ws-panel__title scramble-panel" data-text="ABOUT">ABOUT</h2>
+                <p class="ws-panel__lead">
+                  B.Tech Artificial Intelligence and Machine Learning student.
+                </p>
+                <p class="ws-panel__body">
+                  Interested in practical AI-based applications, machine learning, Generative AI concepts
+                  and modern web development.
+                </p>
+                <div class="ws-panel__meta-grid">
+                  <div class="meta-box">
+                    <span class="meta-box__label">FOCUS</span>
+                    <span class="meta-box__val">AI / MACHINE LEARNING</span>
+                  </div>
+                  <div class="meta-box">
+                    <span class="meta-box__label">DEGREE</span>
+                    <span class="meta-box__val">B.TECH AI &amp; ML</span>
+                  </div>
+                  <div class="meta-box">
+                    <span class="meta-box__label">BASE</span>
+                    <span class="meta-box__val">COIMBATORE, INDIA</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 02 - TECHNICAL SKILLS -->
+            <article
+              id="skills"
+              class="ws-panel"
+              data-panel-index="1"
+              data-crt-label="AI / MACHINE LEARNING."
+              data-crt-sub="TECHNOLOGY."
+            >
+              <div class="ws-panel__card">
+                <div class="ws-panel__header">
+                  <span class="ws-panel__num">PANEL 02</span>
+                  <span class="ws-panel__code scramble-panel" data-text="STACK // MATRIX">STACK // MATRIX</span>
+                </div>
+                <h2 class="ws-panel__title scramble-panel" data-text="TECHNICAL SKILLS">TECHNICAL SKILLS</h2>
+
+                <div class="skills-groups">
+                  <div class="skill-group">
+                    <h3 class="skill-group__title">PROGRAMMING</h3>
+                    <div class="skill-tags">
+                      <span class="skill-tag">Python</span>
+                      <span class="skill-tag">Java</span>
+                    </div>
+                  </div>
+
+                  <div class="skill-group">
+                    <h3 class="skill-group__title">AI / ML</h3>
+                    <div class="skill-tags">
+                      <span class="skill-tag">Artificial Intelligence</span>
+                      <span class="skill-tag">Machine Learning</span>
+                      <span class="skill-tag">Generative AI</span>
+                      <span class="skill-tag">Deep Learning Fundamentals</span>
+                    </div>
+                  </div>
+
+                  <div class="skill-group">
+                    <h3 class="skill-group__title">DEVELOPMENT</h3>
+                    <div class="skill-tags">
+                      <span class="skill-tag">HTML</span>
+                      <span class="skill-tag">CSS</span>
+                      <span class="skill-tag">JavaScript</span>
+                      <span class="skill-tag">React</span>
+                      <span class="skill-tag">Vite</span>
+                      <span class="skill-tag">Tailwind CSS</span>
+                    </div>
+                  </div>
+
+                  <div class="skill-group">
+                    <h3 class="skill-group__title">TOOLS &amp; DATABASE</h3>
+                    <div class="skill-tags">
+                      <span class="skill-tag">Git</span>
+                      <span class="skill-tag">GitHub</span>
+                      <span class="skill-tag">VS Code</span>
+                      <span class="skill-tag">Antigravity</span>
+                      <span class="skill-tag">SQL (Basic)</span>
+                      <span class="skill-tag">SQLite</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 03 - EDUCATION & EXPERIENCE -->
+            <article
+              id="experience"
+              class="ws-panel"
+              data-panel-index="2"
+              data-crt-label="PROJECTS."
+              data-crt-sub="AIML DEVELOPER."
+            >
+              <div class="ws-panel__card">
+                <div class="ws-panel__header">
+                  <span class="ws-panel__num">PANEL 03</span>
+                  <span class="ws-panel__code scramble-panel" data-text="TIMELINE // LOGS">TIMELINE // LOGS</span>
+                </div>
+                <h2 class="ws-panel__title scramble-panel" data-text="EDUCATION &amp; EXPERIENCE">
+                  EDUCATION &amp; EXPERIENCE
+                </h2>
+
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <div class="timeline-item__period">2025 – PRESENT // EXPECTED GRADUATION: 2029</div>
+                    <h3 class="timeline-item__role">
+                      B.Tech Artificial Intelligence and Machine Learning
+                    </h3>
+                    <p class="timeline-item__org">
+                      Hindusthan College of Engineering and Technology
+                    </p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-item__period">15-DAY TECHNICAL TRAINING</div>
+                    <h3 class="timeline-item__role">Technical Trainee</h3>
+                    <p class="timeline-item__org">App Innovation Technology Pvt. Ltd.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 04 - ACTIVITIES -->
+            <article
+              id="activities"
+              class="ws-panel"
+              data-panel-index="3"
+              data-crt-label="TECHNOLOGY"
+              data-crt-sub="SWATHI M"
+            >
+              <div class="ws-panel__card">
+                <div class="ws-panel__header">
+                  <span class="ws-panel__num">PANEL 04</span>
+                  <span class="ws-panel__code scramble-panel" data-text="SIGNALS // ENGAGEMENT">SIGNALS // ENGAGEMENT</span>
+                </div>
+                <h2 class="ws-panel__title scramble-panel" data-text="ACTIVITIES">ACTIVITIES</h2>
+
+                <ul class="activities-list">
+                  <li class="activities-list__item">
+                    <span class="activities-list__idx">01</span>
+                    <span>Technical paper presentations.</span>
+                  </li>
+                  <li class="activities-list__item">
+                    <span class="activities-list__idx">02</span>
+                    <span>Workshops.</span>
+                  </li>
+                  <li class="activities-list__item">
+                    <span class="activities-list__idx">03</span>
+                    <span>Hackathons.</span>
+                  </li>
+                  <li class="activities-list__item">
+                    <span class="activities-list__idx">04</span>
+                    <span>Collaborative project development.</span>
+                  </li>
+                  <li class="activities-list__item">
+                    <span class="activities-list__idx">05</span>
+                    <span>Leadership and event-organizing activities.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOUR FEATURED PROJECTS – 3D INTERACTIVE CAROUSEL
+         ========================================================= -->
+    <section id="projects" class="projects" aria-label="Featured Projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__left">
+            <span class="section-tag">04 // FEATURED_ARCHIVE</span>
+            <h2 class="section-title scramble-on-scroll" data-text="SELECTED PROJECTS">
+              SELECTED PROJECTS
+            </h2>
+          </div>
+          <div class="section-head__right">
+            <p class="section-note">
+              DRAG CAROUSEL OR USE CONTROLS TO INSPECT SYSTEM MODULES.
+            </p>
+            <div class="carousel-controls">
+              <button id="proj-prev" class="icon-btn" type="button" aria-label="Previous project">
+                &lt;- PREV
+              </button>
+              <span id="proj-counter" class="carousel-counter">01 / 05</span>
+              <button id="proj-next" class="icon-btn" type="button" aria-label="Next project">
+                NEXT -&gt;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flickity 3D Perspective Carousel -->
+      <div class="projects__stage">
+        <div id="projects-carousel" class="projects-carousel">
+          <!-- PROJECT 01: SATRA -->
+          <article class="project-slide" data-project-index="0">
+            <div class="project-card">
+              <div class="project-card__glow" aria-hidden="true"></div>
+              <div class="project-card__visual">
+                <img
+                  src="assets/images/satra.jpg"
+                  alt="SATRA – AI-Based Fire Detection System dashboard screenshot"
+                  class="proj-thumb"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top">
+                  <span class="project-card__id">PROJECT 01</span>
+                  <span class="project-card__type">AI / SATELLITE TELEMETRY</span>
+                </div>
+                <h3 class="project-card__title scramble-hover" data-text="SATRA – AI-Based Fire Detection System">
+                  SATRA – AI-Based Fire Detection System
+                </h3>
+                <p class="project-card__desc">
+                  Developed an AI-based system to detect and classify industrial fires and persistent
+                  thermal sources using satellite data.
+                </p>
+                <div class="project-card__tech">
+                  <span>Python</span>
+                  <span>Random Forest</span>
+                  <span>LightGBM</span>
+                  <span>XGBoost</span>
+                  <span>React</span>
+                  <span>Leaflet</span>
+                  <span>SQLite</span>
+                  <span>NASA FIRMS</span>
+                  <span>OpenStreetMap</span>
+                </div>
+                <div class="project-card__actions">
+                  <a
+                    href="#placeholder-satra-github"
+                    class="btn btn--small btn--ghost js-placeholder-link"
+                    data-project="SATRA"
+                    data-link-type="GitHub"
+                    data-placeholder-url="https://github.com/PLACEHOLDER_USERNAME/satra-thermal-detection"
+                    title="Placeholder URL — supply actual GitHub link"
+                  >
+                    GITHUB [TBD]
+                  </a>
+                  <a
+                    href="#placeholder-satra-demo"
+                    class="btn btn--small btn--primary js-placeholder-link"
+                    data-project="SATRA"
+                    data-link-type="Live Demo"
+                    data-placeholder-url="https://PLACEHOLDER-DEMO-URL.example/satra"
+                    title="Placeholder URL — supply actual Live Demo link"
+                  >
+                    LIVE DEMO [TBD]
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: H!Tree -->
+          <article class="project-slide" data-project-index="1">
+            <div class="project-card">
+              <div class="project-card__glow" aria-hidden="true"></div>
+              <div class="project-card__visual">
+                <img
+                  src="assets/images/htree.jpg"
+                  alt="H!Tree – AI-Based Neem Tree Scanner screenshot"
+                  class="proj-thumb"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top">
+                  <span class="project-card__id">PROJECT 02</span>
+                  <span class="project-card__type">VISION / VOICE ASSISTANT</span>
+                </div>
+                <h3 class="project-card__title scramble-hover" data-text="H!Tree – AI-Based Neem Tree Scanner">
+                  H!Tree – AI-Based Neem Tree Scanner
+                </h3>
+                <p class="project-card__desc">
+                  Developed an interactive tree-scanning concept to identify neem trees and provide
+                  information through Tamil voice assistance, with optional English subtitles.
+                </p>
+                <div class="project-card__tech">
+                  <span>AI Image Recognition</span>
+                  <span>Camera Integration</span>
+                  <span>Voice Assistant</span>
+                  <span>Tamil Text-to-Speech</span>
+                  <span>Web Development</span>
+                </div>
+                <div class="project-card__actions">
+                  <a
+                    href="#placeholder-htree-github"
+                    class="btn btn--small btn--ghost js-placeholder-link"
+                    data-project="H!Tree"
+                    data-link-type="GitHub"
+                    data-placeholder-url="https://github.com/PLACEHOLDER_USERNAME/htree-neem-scanner"
+                    title="Placeholder URL — supply actual GitHub link"
+                  >
+                    GITHUB [TBD]
+                  </a>
+                  <a
+                    href="#placeholder-htree-demo"
+                    class="btn btn--small btn--primary js-placeholder-link"
+                    data-project="H!Tree"
+                    data-link-type="Live Demo"
+                    data-placeholder-url="https://PLACEHOLDER-DEMO-URL.example/htree"
+                    title="Placeholder URL — supply actual Live Demo link"
+                  >
+                    LIVE DEMO [TBD]
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: AI/ML Portfolio Website -->
+          <article class="project-slide" data-project-index="2">
+            <div class="project-card">
+              <div class="project-card__glow" aria-hidden="true"></div>
+              <div class="project-card__visual">
+                <img
+                  src="assets/images/portfolio.jpg"
+                  alt="Personal Portfolio – AIML Developer Portfolio screenshot"
+                  class="proj-thumb"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top">
+                  <span class="project-card__id">PROJECT 03</span>
+                  <span class="project-card__type">WEB ARCHITECTURE / MOTION</span>
+                </div>
+                <h3 class="project-card__title scramble-hover" data-text="Personal Portfolio – AIML Developer Portfolio">
+                  Personal Portfolio – AIML Developer Portfolio
+                </h3>
+                <p class="project-card__desc">
+                  Built a personal portfolio website showcasing technical skills, projects,
+                  achievements and professional profile.
+                </p>
+                <div class="project-card__tech">
+                  <span>React</span>
+                  <span>Vite</span>
+                  <span>Tailwind CSS</span>
+                  <span>Framer Motion</span>
+                  <span>JavaScript</span>
+                  <span>GitHub</span>
+                  <span>Vercel</span>
+                </div>
+                <div class="project-card__actions">
+                  <a
+                    href="#placeholder-portfolio-github"
+                    class="btn btn--small btn--ghost js-placeholder-link"
+                    data-project="AI/ML Portfolio Website"
+                    data-link-type="GitHub"
+                    data-placeholder-url="https://github.com/PLACEHOLDER_USERNAME/aiml-portfolio"
+                    title="Placeholder URL — supply actual GitHub link"
+                  >
+                    GITHUB [TBD]
+                  </a>
+                  <a
+                    href="#placeholder-portfolio-demo"
+                    class="btn btn--small btn--primary js-placeholder-link"
+                    data-project="AI/ML Portfolio Website"
+                    data-link-type="Live Demo"
+                    data-placeholder-url="https://PLACEHOLDER-DEMO-URL.example/portfolio"
+                    title="Placeholder URL — supply actual Live Demo link"
+                  >
+                    LIVE DEMO [TBD]
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 04: NERONOVA 2026 -->
+          <article class="project-slide" data-project-index="3">
+            <div class="project-card">
+              <div class="project-card__glow" aria-hidden="true"></div>
+              <div class="project-card__visual">
+                <img
+                  src="assets/images/neronova-2026.jpg"
+                  alt="NERONOVA 2026 – AIML Hackathon Website screenshot"
+                  class="proj-thumb"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top">
+                  <span class="project-card__id">PROJECT 04</span>
+                  <span class="project-card__type">AIML HACKATHON // WEB PLATFORM</span>
+                </div>
+                <h3 class="project-card__title scramble-hover" data-text="NERONOVA 2026 – AIML Hackathon Website">
+                  NERONOVA 2026 – AIML Hackathon Website
+                </h3>
+                <p class="project-card__desc">
+                  An AIML department hackathon website designed to present event information,
+                  registration details, and participant-related information.
+                </p>
+                <div class="project-card__tech">
+                  <span>Web Development</span>
+                  <span>Vercel</span>
+                </div>
+                <div class="project-card__actions">
+                  <a
+                    href="https://neronova-2026.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--small btn--primary"
+                  >
+                    LIVE DEMO -&gt;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 05: Personal Expense Tracker -->
+          <article class="project-slide" data-project-index="4">
+            <div class="project-card">
+              <div class="project-card__glow" aria-hidden="true"></div>
+              <div class="project-card__visual project-card__visual--contain">
+                <img
+                  src="assets/images/expense-tracker.jpg"
+                  alt="Personal Expense Tracker – Python Project (TXON Internship) thumbnail"
+                  class="proj-thumb proj-thumb--contain"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top">
+                  <span class="project-card__id">PROJECT 05</span>
+                  <span class="project-card__type">Python Project | TXON Internship</span>
+                </div>
+                <h3 class="project-card__title scramble-hover" data-text="Personal Expense Tracker – Python Project (TXON Internship)">
+                  Personal Expense Tracker – Python Project (TXON Internship)
+                </h3>
+                <p class="project-card__desc">
+                  A Python-based expense tracking application that helps users record and organize
+                  their daily expenses and monitor their spending.
+                </p>
+                <div class="project-card__tech">
+                  <span>Python</span>
+                </div>
+                <div class="project-card__actions">
+                  <span class="project-card__pending">
+                    GITHUB &amp; LIVE DEMO LINKS PENDING (WILL BE ADDED WHEN SUPPLIED)
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="placeholder-notice" class="placeholder-notice" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SOURCE CREDITS-INSPIRED LOWER SECTION: BEYOND THE CODE
+         ========================================================= -->
+    <section id="beyond" class="beyond" aria-label="Beyond the Code">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>AI / MACHINE LEARNING / GENERATIVE AI / SOFTWARE DEVELOPMENT / CREATIVE TECHNOLOGY //</span>
+          <span>AI / MACHINE LEARNING / GENERATIVE AI / SOFTWARE DEVELOPMENT / CREATIVE TECHNOLOGY //</span>
+          <span>AI / MACHINE LEARNING / GENERATIVE AI / SOFTWARE DEVELOPMENT / CREATIVE TECHNOLOGY //</span>
+        </div>
+      </div>
+
+      <div class="container beyond__inner">
+        <div class="beyond__header">
+          <span class="section-tag">05 // SYSTEM_TRANSMISSION</span>
+          <h2 class="section-title scramble-on-scroll" data-text="BEYOND THE CODE">BEYOND THE CODE</h2>
+        </div>
+
+        <!-- Subtle Interactive 3D Project Carousel -->
+        <div class="beyond__mini-stage">
+          <p class="beyond__mini-label">QUICK TELEMETRY REEL // DRAG OR CLICK TO FOCUS</p>
+          <div id="mini-carousel" class="mini-carousel">
+            <div class="mini-slide" data-target-project="0">
+              <span class="mini-slide__num">01</span>
+              <span class="mini-slide__name">SATRA</span>
+              <span class="mini-slide__meta">SATELLITE FIRE AI</span>
+            </div>
+            <div class="mini-slide" data-target-project="1">
+              <span class="mini-slide__num">02</span>
+              <span class="mini-slide__name">H!TREE</span>
+              <span class="mini-slide__meta">NEEM SCANNER + TAMIL TTS</span>
+            </div>
+            <div class="mini-slide" data-target-project="2">
+              <span class="mini-slide__num">03</span>
+              <span class="mini-slide__name">PORTFOLIO</span>
+              <span class="mini-slide__meta">REACT + MOTION</span>
+            </div>
+            <div class="mini-slide" data-target-project="3">
+              <span class="mini-slide__num">04</span>
+              <span class="mini-slide__name">NERONOVA 2026</span>
+              <span class="mini-slide__meta">AIML HACKATHON</span>
+            </div>
+            <div class="mini-slide" data-target-project="4">
+              <span class="mini-slide__num">05</span>
+              <span class="mini-slide__name">Personal Expense Tracker</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education, Professional & Social Details -->
+        <div class="beyond__grid">
+          <div class="beyond-card">
+            <span class="beyond-card__label">EDUCATION</span>
+            <h3 class="beyond-card__title">B.Tech Artificial Intelligence &amp; Machine Learning</h3>
+            <p class="beyond-card__text">
+              Hindusthan College of Engineering and Technology<br />
+              2025 – Present · Expected Graduation: 2029
+            </p>
+          </div>
+
+          <div class="beyond-card">
+            <span class="beyond-card__label">PROFESSIONAL TRAINING</span>
+            <h3 class="beyond-card__title">Technical Trainee</h3>
+            <p class="beyond-card__text">
+              App Innovation Technology Pvt. Ltd.<br />
+              15-day technical training · Practical engineering exposure
+            </p>
+          </div>
+
+          <div class="beyond-card">
+            <span class="beyond-card__label">SOCIAL &amp; PROFILES</span>
+            <h3 class="beyond-card__title">Connect Online</h3>
+            <div class="beyond-links">
+              <a
+                href="https://github.com/swathi-mani-13"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="beyond-link"
+              >
+                GITHUB // swathi-mani-13 -&gt;
+              </a>
+              <a href="mailto:swathimanikandan0807@gmail.com" class="beyond-link">
+                EMAIL // swathimanikandan0807@gmail.com -&gt;
+              </a>
+              <a
+                href="https://www.linkedin.com/in/swathi-m-42b07941a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="beyond-link"
+              >
+                LINKEDIN // SWATHI M -&gt;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION
+         ========================================================= -->
+    <section id="contact" class="contact" aria-label="Contact">
+      <div class="container contact__inner">
+        <div class="contact__info">
+          <span class="section-tag">06 // OPEN_CHANNEL</span>
+          <h2 class="contact__heading scramble-on-scroll" data-text="LET'S BUILD SOMETHING INTELLIGENT.">
+            LET'S BUILD SOMETHING INTELLIGENT.
+          </h2>
+          <p class="contact__sub">
+            Available for AI/ML collaborations, hackathons, technical discussions, and web projects.
+          </p>
+
+          <div class="contact__details">
+            <div class="contact-detail">
+              <span class="contact-detail__label">EMAIL</span>
+              <a href="mailto:swathimanikandan0807@gmail.com" class="contact-detail__value">
+                swathimanikandan0807@gmail.com
+              </a>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-detail__label">LOCATION</span>
+              <span class="contact-detail__value">Coimbatore, Tamil Nadu, India.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__form-wrap">
+          <div class="form-banner">
+            <span class="form-banner__dot" aria-hidden="true"></span>
+            <span>DIRECT MESSAGE // FORMSPREE CHANNEL</span>
+          </div>
+
+          <form
+            id="contact-form"
+            class="contact-form"
+            data-formspree-endpoint=""
+            novalidate
+          >
+            <!-- Honeypot spam trap for Formspree -->
+            <input
+              type="text"
+              name="_gotcha"
+              class="hp-field"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+
+            <div class="form-field">
+              <label for="contact-name">NAME *</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Enter your name"
+                required
+              />
+              <span id="error-name" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">EMAIL *</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@domain.com"
+                required
+              />
+              <span id="error-email" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-subject">SUBJECT *</label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                placeholder="AI/ML Project, Collaboration, Inquiry..."
+                required
+              />
+              <span id="error-subject" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">MESSAGE *</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                placeholder="Write your message..."
+                required
+              ></textarea>
+              <span id="error-message" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button id="contact-submit-btn" type="submit" class="btn btn--primary">
+                <span id="contact-submit-label" class="btn__text scramble-hover" data-text="SEND MESSAGE">
+                  SEND MESSAGE
+                </span>
+                <span class="btn__arrow" aria-hidden="true">-&gt;</span>
+              </button>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>SWATHI M // AIML DEVELOPER</span>
+      <span>COIMBATORE, TAMIL NADU, INDIA</span>
+      <div class="site-footer__links">
+        <a
+          href="https://www.linkedin.com/in/swathi-m-42b07941a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          LINKEDIN -&gt;
+        </a>
+        <a
+          href="https://github.com/swathi-mani-13"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          GITHUB -&gt;
+        </a>
+        <a href="#home" class="footer-top" data-nav-target="#home">RETURN TO NEURAL CORE ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vendor Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flickity@2.3.0/dist/flickity.pkgd.min.js"></script>
+
+  <!-- Main Application -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
